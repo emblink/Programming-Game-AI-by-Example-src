@@ -1,0 +1,30 @@
+cmake_minimum_required(VERSION 3.16)
+set (PROJECT_NAME PROGRAMMING_GAME_AI)
+project(${PROJECT_NAME} LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+
+# Set the build output directory for solutions
+set(OUTPUT_DIR ${CMAKE_SOURCE_DIR}/bin)
+
+# Set the output directories for executables and libraries
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${OUTPUT_DIR})
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${OUTPUT_DIR})
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${OUTPUT_DIR})
+
+option(BUILD_SHARED_LIBS "Build shared libraries" OFF)
+
+include_directories(${CMAKE_SOURCE_DIR}/Common)
+
+add_subdirectory("Common")
+
+add_subdirectory("Buckland_Chapter2-State Machines")
+# add_subdirectory("Buckland_Chapter3-Steering Behaviors")
+
+# add_subdirectory("Buckland_Chapter4-SimpleSoccer")
+# add_subdirectory("Buckland_Chapter5-Pathfinder")
+
+# add_subdirectory("Buckland_Chapter6-State Machines")
+# add_subdirectory("Buckland_Chapter7 to 10_Raven")
+
+# Set the default startup project to WestWorld1
+set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT WestWorld1)
