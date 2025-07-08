@@ -2,6 +2,7 @@
 
 if test -d visual_studio; then
   echo "Deleting current VS solution directory..."
+  rm -rf visual_studio
 fi
 
 mkdir visual_studio

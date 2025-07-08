@@ -13,7 +13,21 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${OUTPUT_DIR})
 
 option(BUILD_SHARED_LIBS "Build shared libraries" OFF)
 
-include_directories(${CMAKE_SOURCE_DIR}/Common)
+include_directories(
+    ${CMAKE_SOURCE_DIR}/Common
+    ${CMAKE_SOURCE_DIR}/Common/2D
+    ${CMAKE_SOURCE_DIR}/Common/Debug
+    ${CMAKE_SOURCE_DIR}/Common/Game
+    ${CMAKE_SOURCE_DIR}/Common/Goals
+    ${CMAKE_SOURCE_DIR}/Common/Graph
+    ${CMAKE_SOURCE_DIR}/Common/Graph
+    ${CMAKE_SOURCE_DIR}/Common/Graph
+    ${CMAKE_SOURCE_DIR}/Common/Messaging
+    ${CMAKE_SOURCE_DIR}/Common/misc
+    ${CMAKE_SOURCE_DIR}/Common/script
+    ${CMAKE_SOURCE_DIR}/Common/Time
+    ${CMAKE_SOURCE_DIR}/Common/Triggers
+)
 
 add_subdirectory("Common")
 

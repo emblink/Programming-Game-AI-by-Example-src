@@ -19,7 +19,7 @@
 #include "MinerOwnedStates.h"
 #include "fsm/StateMachine.h"
 
-class State;
+//class State; TODO: figure out error, commented for now
 struct Telegram;
 
 //the amount of gold a miner must have before he feels he can go home

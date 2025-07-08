@@ -17,7 +17,7 @@
 #include "MinerOwnedStates.h"
 #include "StateMachine.h"
 
-class State;
+//class State; TODO: figure out error, commented for now
 
 //the amount of gold a miner must have before he feels comfortable
 const int ComfortLevel       = 5;
