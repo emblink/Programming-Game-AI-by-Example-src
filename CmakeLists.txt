@@ -27,6 +27,7 @@ include_directories(
     ${CMAKE_SOURCE_DIR}/Common/script
     ${CMAKE_SOURCE_DIR}/Common/Time
     ${CMAKE_SOURCE_DIR}/Common/Triggers
+    ${CMAKE_SOURCE_DIR}/Common/lua-5.0/include
 )
 
 add_subdirectory("Common")
@@ -37,7 +38,7 @@ add_subdirectory("Buckland_Chapter3-Steering Behaviors")
 add_subdirectory("Buckland_Chapter4-SimpleSoccer")
 add_subdirectory("Buckland_Chapter5-Pathfinder")
 
-# add_subdirectory("Buckland_Chapter6-State Machines")
+add_subdirectory("Buckland_Chapter6_Scripting_Source")
 # add_subdirectory("Buckland_Chapter7 to 10_Raven")
 
 # Set the default startup project to WestWorld1

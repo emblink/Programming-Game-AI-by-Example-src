@@ -10,3 +10,5 @@ file(GLOB_RECURSE COMMON_SRC
     Time/*.cpp
 )
 target_sources(Common PRIVATE ${COMMON_SRC})
+
+add_subdirectory(lua-5.0/src)
