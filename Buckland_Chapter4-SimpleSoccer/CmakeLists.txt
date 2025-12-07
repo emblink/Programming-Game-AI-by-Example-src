@@ -5,6 +5,10 @@ project(${TARGET})
 # Automatically find all .cpp, .h, and .txt files in the current directory
 file(GLOB SOURCE_FILES "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/*.h")
 
+list(APPEND SOURCE_FILES
+     "${CMAKE_CURRENT_SOURCE_DIR}/Script1.rc"
+)
+
 # Add executable with all source, header, and text files
 add_executable(${TARGET} ${SOURCE_FILES})
 
