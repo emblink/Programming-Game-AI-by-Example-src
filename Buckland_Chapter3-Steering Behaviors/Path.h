@@ -1,4 +1,4 @@
-#ifndef PATH_H
+﻿#ifndef PATH_H
 #define PATH_H
 //------------------------------------------------------------------------
 //
@@ -33,7 +33,7 @@ private:
 
 public:
   
-  Path():m_bLooped(false), curWaypoint(NULL){}
+  Path():m_bLooped(false), curWaypoint(m_WayPoints.end()){}
 
   //constructor for creating a path with initial random waypoints. MinX/Y
   //& MaxX/Y define the bounding box of the path.
@@ -51,7 +51,7 @@ public:
 
 
   //returns the current waypoint
-  Vector2D    CurrentWaypoint()const{assert(curWaypoint != NULL); return *curWaypoint;}
+  Vector2D    CurrentWaypoint()const{assert(curWaypoint != m_WayPoints.end()); return *curWaypoint;}
 
   //returns true if the end of the list has been reached
   bool        Finished(){return !(curWaypoint != m_WayPoints.end());}
@@ -72,7 +72,7 @@ public:
   void LoopOff(){m_bLooped = false;}
  
   //adds a waypoint to the end of the path
-  void AddWayPoint(Vector2D new_point);
+  //void AddWayPoint(Vector2D new_point);
 
   //methods for setting the path with either another Path or a list of vectors
   void Set(std::list<Vector2D> new_path){m_WayPoints = new_path;curWaypoint = m_WayPoints.begin();}
