@@ -248,7 +248,12 @@ public:
         const EdgeType*  next()
         {
           ++curEdge;
-    
+          // CHANGE: fix runtime error when iterating to the end
+          if (end())
+          {
+              return nullptr;
+          }
+
           return &(*curEdge);
 
         }
@@ -367,6 +372,11 @@ public:
       const node_type* next()
       {
         ++curNode;
+        // CHANGE: fix runtime error when iterating to the end
+        if (end())
+        {
+            return nullptr;
+        }
 
         GetNextValidNode(curNode);
 
