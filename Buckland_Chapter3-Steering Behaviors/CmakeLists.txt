@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
-set(TARGET Steering_Behaviors)
+set(CURRENT_CHAPTER "Chapter3")
+set(TARGET ${CURRENT_CHAPTER}_Steering_Behaviors)
 project(${TARGET})
 
 # Automatically find all .cpp, .h, and .txt files in the current directory

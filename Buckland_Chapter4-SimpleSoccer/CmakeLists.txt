@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
-set(TARGET SimpleSoccer)
+set(CURRENT_CHAPTER "Chapter4")
+set(TARGET ${CURRENT_CHAPTER}_SimpleSoccer)
 project(${TARGET})
 
 # Automatically find all .cpp, .h, and .txt files in the current directory

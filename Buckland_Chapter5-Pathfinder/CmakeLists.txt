@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
-set(TARGET Pathfinder)
+set(CURRENT_CHAPTER "Chapter5")
+set(TARGET ${CURRENT_CHAPTER}_Pathfinder)
 project(${TARGET})
 
 # Automatically find all .cpp, .h, and .txt files in the current directory

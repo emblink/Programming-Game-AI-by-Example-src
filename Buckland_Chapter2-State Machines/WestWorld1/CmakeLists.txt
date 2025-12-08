@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-set(TARGET WestWorld1)
+set(TARGET ${CURRENT_CHAPTER}_WestWorld1)
 project(${TARGET})
 
 # Automatically find all .cpp, .h, and .txt files in the current directory

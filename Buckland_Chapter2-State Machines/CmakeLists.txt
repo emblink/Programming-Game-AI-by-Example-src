@@ -1,3 +1,4 @@
+set(CURRENT_CHAPTER "Chapter2")
 add_subdirectory("WestWorld1")
 add_subdirectory("WestWorldWithMessaging")
 add_subdirectory("WestWorldWithWoman")
