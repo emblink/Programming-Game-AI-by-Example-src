@@ -14,7 +14,7 @@ target_include_directories(${TARGET} PUBLIC
 )
 
 # Link Libs
-target_link_libraries(${TARGET} PRIVATE lua lualib)
+target_link_libraries(${TARGET} PRIVATE lua)
 
 # Set solution output directory
 set(SOLUTION_OUTPUT_DIR ${OUTPUT_DIR}/${TARGET})

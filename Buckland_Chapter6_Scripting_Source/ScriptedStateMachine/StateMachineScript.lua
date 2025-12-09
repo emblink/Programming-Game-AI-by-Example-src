@@ -4,7 +4,7 @@
 -- create the GoHome state
 
 -------------------------------------------------------------------------------
-State_GoHome = {}
+State_GoHome = {name = "GoHome"}
 
 
 State_GoHome["Enter"] = function(miner)
@@ -45,7 +45,7 @@ end
 
 -------------------------------------------------------------------------------
 
-State_Sleep = {}
+State_Sleep = {name = "Sleep"}
 
 
 State_Sleep["Enter"] = function(miner)
@@ -85,7 +85,7 @@ end
 -------------------------------------------------------------------------------
 
 
-State_GoToMine = {}
+State_GoToMine = {name = "GoToMine"}
 
 
 State_GoToMine["Enter"] = function(miner)

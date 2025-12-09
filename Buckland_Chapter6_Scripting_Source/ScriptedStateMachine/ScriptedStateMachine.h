@@ -1,3 +1,4 @@
+/* Adapted for sol
 #ifndef SCRIPTEDScriptedStateMachine_H
 #define SCRIPTEDScriptedStateMachine_H
 #pragma warning (disable : 4786)
@@ -73,5 +74,66 @@ public:
 
 
 #endif
+*/
+
+#ifndef SCRIPTEDScriptedStateMachine_H
+#define SCRIPTEDScriptedStateMachine_H
+#pragma warning (disable : 4786)
+//------------------------------------------------------------------------
+// Name:   ScriptedStateMachine.h
+// Desc:   A simple scripted state machine class, adapted for Sol2.
+//------------------------------------------------------------------------
+
+#include "sol.hpp"
+
+template <class entity_type>
+class ScriptedStateMachine
+{
+
+private:
+
+    // pointer to the agent that owns this instance
+    entity_type* m_pOwner;
+
+    // The current state is a Lua table of Lua functions.
+    // Replaced luabind::object with sol::table.
+    sol::table m_CurrentState;
+    
+public:
+
+    ScriptedStateMachine(entity_type* owner):m_pOwner(owner){}
+
+    // use these methods to initialize the FSM
+    void SetCurrentState(const sol::table& s){m_CurrentState = s;}
+
+    // call this to update the FSM
+    void Update()
+    {
+        if (m_CurrentState.valid()) 
+        {
+            m_CurrentState["Execute"](m_pOwner);
+        }
+    }
+
+    void  ChangeState(const sol::table& new_state)
+    {
+        // call the exit method of the existing state
+        m_CurrentState["Exit"](m_pOwner);
+
+        // change state to the new state
+        m_CurrentState = new_state;
+
+        // call the entry method of the new state
+        m_CurrentState["Enter"](m_pOwner);
+    }
+
+    const sol::table&  CurrentState()const{return m_CurrentState;}
+
+    sol::optional<std::string> GetCurrentStateName() const
+    {
+        return m_CurrentState["name"].get<sol::optional<std::string>>();
+    }
+};
 
 
+#endif

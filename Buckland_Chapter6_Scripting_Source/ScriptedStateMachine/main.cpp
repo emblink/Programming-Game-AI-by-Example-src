@@ -1,3 +1,4 @@
+/*
 //include the libraries
 #pragma comment(lib, "lua.lib")
 #pragma comment(lib, "lualib.lib")
@@ -108,5 +109,97 @@ int main()
 
   return 0;
 }
+*/
 
+#include <iostream>
+#include <string>
+#include <stdexcept>
+#include "sol.hpp"
+#include "Entity.h"
+#include "Miner.h"
+#include "ScriptedStateMachine.h"
 
+static void RunLuaScript(sol::state& lua, const std::string& script_name)
+{
+    sol::protected_function_result result = lua.script_file(script_name);
+
+    if (!result.valid())
+    {
+        sol::error err = result;
+        throw std::runtime_error("ERROR (Runtime): Problem with Lua script file " + script_name +
+            "\nLua Error: " + err.what());
+    }
+}
+
+int main()
+{
+    sol::state lua;
+    lua.open_libraries(sol::lib::base);
+
+    lua.new_usertype<Entity>("Entity",
+        sol::no_constructor,
+        "Name", sol::resolve<std::string() const>(&Entity::Name),
+        "ID", &Entity::ID 
+    );
+
+    lua.new_usertype<ScriptedStateMachine<Miner>>("ScriptedStateMachine",
+        sol::no_constructor, 
+        // Methods required by Lua states (Enter/Execute/Exit)
+        "ChangeState", &ScriptedStateMachine<Miner>::ChangeState,
+        "CurrentState", &ScriptedStateMachine<Miner>::CurrentState,
+        "SetCurrentState", &ScriptedStateMachine<Miner>::SetCurrentState
+    );
+
+    lua.new_usertype<Miner>("Miner",
+        sol::bases<Entity>(), 
+        sol::constructors<Miner(const std::string&)>(),
+        
+        "GoldCarried", &Miner::GoldCarried,
+        "SetGoldCarried", &Miner::SetGoldCarried,
+        "AddToGoldCarried", &Miner::AddToGoldCarried,
+        "Fatigued", &Miner::Fatigued,
+        "DecreaseFatigue", &Miner::DecreaseFatigue,
+        "IncreaseFatigue", &Miner::IncreaseFatigue, 
+        "Name", sol::resolve<std::string() const>(&Miner::Name),
+        "GetFSM", &Miner::GetFSM
+    );
+
+    try
+    {
+        RunLuaScript(lua, "StateMachineScript.lua");
+
+        //create a miner
+        Miner bob("bob");
+
+        sol::table states = lua.globals();
+
+        // make sure Bob's CurrentState object is set to a valid state.
+        // We set the state using the Sol2 table object retrieved from the global Lua environment.
+        bob.GetFSM()->SetCurrentState(states["State_GoHome"]);
+
+        for (int i=0; i<10; ++i)
+        {
+            std::cout << "\n--- Update Cycle " << i << " ---" << std::endl;
+            
+            auto state_name_before = bob.GetFSM()->GetCurrentStateName();
+            if (state_name_before) {
+                std::cout << "[C++]: Executing State: " << *state_name_before << std::endl;
+            }
+
+            bob.Update();
+            
+            auto state_name_after = bob.GetFSM()->GetCurrentStateName();
+            if (state_name_after) {
+                std::cout << "[C++]: Current State: " << *state_name_after << std::endl;
+            }
+        }
+        std::cout << "[C++]: Loop finished" << std::endl;
+    }
+    catch (const std::exception& e)
+    {
+        std::cerr << "\nException caught: " << e.what() << std::endl;
+    }
+
+    // sol::state automatically closes the Lua state upon exiting main (RAII)
+    return 0;
+}
