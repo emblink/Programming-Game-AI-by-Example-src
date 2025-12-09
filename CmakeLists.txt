@@ -27,7 +27,12 @@ include_directories(
     ${CMAKE_SOURCE_DIR}/Common/script
     ${CMAKE_SOURCE_DIR}/Common/Time
     ${CMAKE_SOURCE_DIR}/Common/Triggers
-    ${CMAKE_SOURCE_DIR}/Common/lua-5.0/include
+    # ${CMAKE_SOURCE_DIR}/Common/lua-5.0/include
+    # ${CMAKE_SOURCE_DIR}/Common/luabind
+    ${CMAKE_SOURCE_DIR}/Common/lua-5.4.8/src
+    ${CMAKE_SOURCE_DIR}/Common/lua-5.4.8
+    ${CMAKE_SOURCE_DIR}/Common/luabind-0.9.1
+    ${CMAKE_SOURCE_DIR}/Common/boost_1_89_0
 )
 
 add_subdirectory("Common")

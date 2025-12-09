@@ -7,15 +7,15 @@
 
 //include the lua libraries. If your compiler doesn't support this pragma
 //then don't forget to add the libraries in your project settings!
-#pragma comment(lib, "lua.lib")
-#pragma comment(lib, "lualib.lib")
+//#pragma comment(lib, "lua.lib") // CHANGE: commented
+//#pragma comment(lib, "lualib.lib")
 
 #include <iostream>
 
 int main()
 {
   //create a lua state
-  lua_State* pL = lua_open();
+    lua_State* pL = luaL_newstate(); // CHANGE: call to luaL_newstate
 
   //enable access to the standard libraries
   luaopen_base(pL);
@@ -24,7 +24,7 @@ int main()
   luaopen_math(pL);
   luaopen_io(pL);
   
-  if (int error = lua_dofile(pL, "your_first_lua_script.lua") != 0)
+  if (int error = luaL_dofile(pL, "your_first_lua_script.lua") != 0) // CHANGE: call to luaL_dofile
   {
     std::cout << "\n[C++]: ERROR(" << error << "): Problem with lua script file!\n\n" << std::endl;
 

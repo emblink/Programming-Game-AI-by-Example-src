@@ -11,4 +11,5 @@ file(GLOB_RECURSE COMMON_SRC
 )
 target_sources(Common PRIVATE ${COMMON_SRC})
 
-add_subdirectory(lua-5.0/src)
+# add_subdirectory(lua-5.0/src)
+add_subdirectory(lua-5.4.8/src)

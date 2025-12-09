@@ -1,0 +1,39 @@
+cmake_minimum_required(VERSION 3.16)
+set(TARGET ${CURRENT_CHAPTER}_cpp_using_lua)
+project(${TARGET})
+
+# Automatically find all .cpp, .h, and .txt files in the current directory
+file(GLOB SOURCE_FILES "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/*.h")
+
+# Add executable with all source, header, and text files
+add_executable(${TARGET} ${SOURCE_FILES})
+
+# Include directories with header files
+target_include_directories(${TARGET} PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}
+)
+
+# Link Libs
+target_link_libraries(${TARGET} PRIVATE lua)
+
+# Set solution output directory
+set(SOLUTION_OUTPUT_DIR ${OUTPUT_DIR}/${TARGET})
+
+# Set the output directories for this project
+set_target_properties(${TARGET} PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY ${SOLUTION_OUTPUT_DIR}
+)
+
+# Set the working directory for Visual Studio
+set(COPY_DIR $<TARGET_FILE_DIR:${TARGET}>)
+set_target_properties(${TARGET} PROPERTIES
+    VS_DEBUGGER_WORKING_DIRECTORY "${COPY_DIR}"
+)
+
+add_custom_command(TARGET ${TARGET} POST_BUILD
+    # Copy params files next to executable
+    COMMAND ${CMAKE_COMMAND} -E copy
+            "${CMAKE_CURRENT_SOURCE_DIR}/cpp_using_lua.lua"
+            "${COPY_DIR}"
+    COMMAND ${CMAKE_COMMAND} -E echo "${TARGET} Build finished!"
+)

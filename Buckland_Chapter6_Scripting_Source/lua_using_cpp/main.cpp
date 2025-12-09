@@ -5,8 +5,8 @@ extern "C"
   #include <lauxlib.h>
 }
 
-#pragma comment(lib, "lua.lib")
-#pragma comment(lib, "lualib.lib")
+//#pragma comment(lib, "lua.lib")
+//#pragma comment(lib, "lualib.lib")
 
 #include <iostream>
 #include <string>
@@ -21,7 +21,7 @@ using namespace std;
 int main()
 {
   //create a lua state
-  lua_State* pL = lua_open();
+  lua_State* pL = luaL_newstate();
 
   OpenLuaLibraries(pL);
 

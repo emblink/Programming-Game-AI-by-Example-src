@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-set(TARGET StartHere)
+set(TARGET ${CURRENT_CHAPTER}_StartHere)
 project(${TARGET})
 
 # Automatically find all .cpp, .h, and .txt files in the current directory
@@ -8,15 +8,13 @@ file(GLOB SOURCE_FILES "${CMAKE_CURRENT_SOURCE_DIR}/*.cpp" "${CMAKE_CURRENT_SOUR
 # Add executable with all source, header, and text files
 add_executable(${TARGET} ${SOURCE_FILES})
 
-add_dependencies(${TARGET} lua lualib)
-
 # Include directories with header files
 target_include_directories(${TARGET} PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
 # Link Libs
-target_link_libraries(${TARGET} PRIVATE lua lualib)
+target_link_libraries(${TARGET} PRIVATE lua)
 
 # Set solution output directory
 set(SOLUTION_OUTPUT_DIR ${OUTPUT_DIR}/${TARGET})
