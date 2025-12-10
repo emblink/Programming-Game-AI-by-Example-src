@@ -83,7 +83,7 @@ void Pellet::TestForImpact()
 
   //test to see if the ray between the current position of the shell and 
   //the start position intersects with any bots.
-  Raven_Bot* hit = GetClosestIntersectingBot(m_vOrigin, m_vPosition);
+  Raven_Bot* hit = GetClosestIntersectingBot(m_vOrigin, m_vImpactPoint);
   
   //if no bots hit just return;
   if (!hit) return;

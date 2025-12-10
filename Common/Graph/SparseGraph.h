@@ -396,6 +396,12 @@ public:
 
         GetNextValidNode(curNode);
 
+        // CHANGE: fix runtime error when iterating to the end
+        if (end())
+        {
+            return nullptr;
+        }
+
         return &(*curNode);
       }
 

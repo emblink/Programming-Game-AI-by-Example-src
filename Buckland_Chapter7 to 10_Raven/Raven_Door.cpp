@@ -129,7 +129,7 @@ void Raven_Door::AddSwitch(unsigned int id)
   //only add the trigger if it isn't already present
   if (std::find(m_Switches.begin(),
                 m_Switches.end(),
-                id) != m_Switches.end())
+                id) == m_Switches.end())
   {
     m_Switches.push_back(id);
   }

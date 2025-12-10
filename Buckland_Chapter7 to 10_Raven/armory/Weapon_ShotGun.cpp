@@ -61,13 +61,14 @@ inline void ShotGun::ShootAt(Vector2D pos)
       //determine deviation from target using a bell curve type distribution
       double deviation = RandInRange(0, m_dSpread) + RandInRange(0, m_dSpread) - m_dSpread;
 
-      Vector2D AdjustedTarget = pos;
-
+      Vector2D AdjustedTarget = pos - m_pOwner->Pos();
+ 
       //rotate the target vector by the deviation
       Vec2DRotateAroundOrigin(AdjustedTarget, deviation);
-
+ 
       //add a pellet to the game world
-      m_pOwner->GetWorld()->AddShotGunPellet(m_pOwner, AdjustedTarget);
+      m_pOwner->GetWorld()->AddShotGunPellet(m_pOwner, AdjustedTarget + m_pOwner->Pos());
+
     }
 
     m_iNumRoundsLeft--;
