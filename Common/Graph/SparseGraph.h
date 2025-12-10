@@ -193,14 +193,26 @@ public:
         EdgeType*  begin()
         {        
           curEdge = G.m_Edges[NodeIndex].begin();
-    
+
+          // CHANGE: fix runtime error when iterating to the end
+          if (end())
+          {
+              return nullptr;
+          }
+
           return &(*curEdge);
         }
 
         EdgeType*  next()
         {
           ++curEdge;
-    
+
+          // CHANGE: fix runtime error when iterating to the end
+          if (end())
+          {
+              return nullptr;
+          }
+
           return &(*curEdge);
 
         }
@@ -241,6 +253,11 @@ public:
         const EdgeType*  begin()
         {        
           curEdge = G.m_Edges[NodeIndex].begin();
+          // CHANGE: fix runtime error when iterating to the end
+          if (end())
+          {
+              return nullptr;
+          }
     
           return &(*curEdge);
         }
@@ -248,6 +265,7 @@ public:
         const EdgeType*  next()
         {
           ++curEdge;
+
           // CHANGE: fix runtime error when iterating to the end
           if (end())
           {
@@ -306,6 +324,12 @@ public:
 
         GetNextValidNode(curNode);
 
+        // CHANGE: fix runtime error when iterating to the end
+        if (end())
+        {
+            return nullptr;
+        }
+
         return &(*curNode);
       }
 
@@ -314,6 +338,12 @@ public:
         ++curNode;
 
         GetNextValidNode(curNode);
+
+        // CHANGE: fix runtime error when iterating to the end
+        if (end())
+        {
+            return nullptr;
+        }
 
         return &(*curNode);
       }
@@ -372,13 +402,14 @@ public:
       const node_type* next()
       {
         ++curNode;
+
+        GetNextValidNode(curNode);
+
         // CHANGE: fix runtime error when iterating to the end
         if (end())
         {
             return nullptr;
         }
-
-        GetNextValidNode(curNode);
 
         return &(*curNode);
       }
@@ -400,7 +431,8 @@ public:
 template <class node_type, class edge_type>
 bool SparseGraph<node_type, edge_type>::isNodePresent(int nd)const
 {
-    if ( (m_Nodes[nd].Index() == invalid_node_index) || (nd >= m_Nodes.size()))
+    // CHANGE: fix runtime error when checking invalid node index. From http://www.ai-junkie.com/ai_book2/bugs/index.html
+    if ((nd >= (int)m_Nodes.size()) || (m_Nodes[nd].Index() == invalid_node_index))
     {
       return false;
     }
@@ -684,7 +716,7 @@ template <class node_type, class edge_type>
 void SparseGraph<node_type, edge_type>::SetEdgeCost(int from, int to, double NewCost)
 {
   //make sure the nodes given are valid
-  assert( (from < m_Nodes.size()) && (to < m_Nodes.size()) &&
+  assert( (from < (int)m_Nodes.size()) && (to < (int)m_Nodes.size()) &&
         "<SparseGraph::SetEdgeCost>: invalid index");
 
   //visit each neighbour and erase any edges leading to this node
@@ -757,7 +789,7 @@ bool SparseGraph<node_type, edge_type>::Save(std::ofstream& stream)const
 
 
   //iterate through the edges and save them
-  for (int nodeIdx = 0; nodeIdx < m_Nodes.size(); ++nodeIdx)
+  for (unsigned int nodeIdx = 0; nodeIdx < m_Nodes.size(); ++nodeIdx)
   {
     for (EdgeList::const_iterator curEdge = m_Edges[nodeIdx].begin();
          curEdge!=m_Edges[nodeIdx].end(); ++curEdge)
@@ -826,7 +858,7 @@ bool SparseGraph<node_type, edge_type>::Load(std::ifstream& stream)
   {
     EdgeType NextEdge(stream);
 
-    m_Edges[NextEdge.From()].push_back(NextEdge);
+    AddEdge(NextEdge);
   }
 
   return true;

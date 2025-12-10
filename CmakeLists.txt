@@ -42,7 +42,7 @@ add_subdirectory("Buckland_Chapter4-SimpleSoccer")
 add_subdirectory("Buckland_Chapter5-Pathfinder")
 
 add_subdirectory("Buckland_Chapter6_Scripting_Source")
-# add_subdirectory("Buckland_Chapter7 to 10_Raven")
+add_subdirectory("Buckland_Chapter7 to 10_Raven")
 
 # Set the default startup project to WestWorld1
 set_property(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR} PROPERTY VS_STARTUP_PROJECT WestWorld1)

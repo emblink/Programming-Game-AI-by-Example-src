@@ -190,7 +190,7 @@ inline double DistToLineSegmentSq(Vector2D A,
 }
 
 
-//--------------------LinesIntersection2D-------------------------
+//--------------------LineIntersection2D-------------------------
 //
 //	Given 2 lines in 2D space AB, CD this returns true if an 
 //	intersection occurs.
@@ -198,11 +198,10 @@ inline double DistToLineSegmentSq(Vector2D A,
 //----------------------------------------------------------------- 
 
 inline bool LineIntersection2D(Vector2D A,
-                        Vector2D B,
-                        Vector2D C, 
-                        Vector2D D)
+                               Vector2D B,
+                               Vector2D C, 
+                               Vector2D D)
 {
-
   double rTop = (A.y-C.y)*(D.x-C.x)-(A.x-C.x)*(D.y-C.y);
   double sTop = (A.y-C.y)*(B.x-A.x)-(A.x-C.x)*(B.y-A.y);
 
@@ -210,12 +209,12 @@ inline bool LineIntersection2D(Vector2D A,
 
   if (Bot == 0)//parallel
   {
-
     return false;
   }
 
-	double r = rTop/Bot;
-	double s = sTop/Bot;
+  double invBot = 1.0/Bot;
+	double r = rTop * invBot;
+	double s = sTop * invBot;
 
 	if( (r > 0) && (r < 1) && (s > 0) && (s < 1) )
   {
@@ -227,7 +226,7 @@ inline bool LineIntersection2D(Vector2D A,
   return false;
 }
 
-//--------------------LinesIntersection2D-------------------------
+//--------------------LineIntersection2D-------------------------
 //
 //	Given 2 lines in 2D space AB, CD this returns true if an 
 //	intersection occurs and sets dist to the distance the intersection
@@ -275,7 +274,7 @@ inline bool LineIntersection2D(Vector2D A,
   }
 }
 
-//-------------------- LinesIntersection2D-------------------------
+//-------------------- LineIntersection2D-------------------------
 //
 //	Given 2 lines in 2D space AB, CD this returns true if an 
 //	intersection occurs and sets dist to the distance the intersection

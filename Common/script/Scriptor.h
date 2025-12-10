@@ -16,8 +16,8 @@ extern "C"
   #include <lauxlib.h>
 }
 
-#pragma comment(lib, "lua.lib")
-#pragma comment(lib, "lualib.lib")
+//#pragma comment(lib, "lua.lib")
+//#pragma comment(lib, "lualib.lib")
 
 #include "LuaHelperFunctions.h"
 
@@ -31,7 +31,7 @@ private:
 
 public:
 
-  Scriptor():m_pLuaState(lua_open())
+  Scriptor():m_pLuaState(luaL_newstate())
   {
     //open the libraries
     OpenLuaLibraries(m_pLuaState);
