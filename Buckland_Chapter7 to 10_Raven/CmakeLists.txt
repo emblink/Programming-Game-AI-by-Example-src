@@ -61,13 +61,13 @@ set_target_properties(${TARGET} PROPERTIES
 
 add_custom_command(TARGET ${TARGET} POST_BUILD
     # Copy params files next to executable
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/maps"
+        "${COPY_DIR}/maps"
+
     COMMAND ${CMAKE_COMMAND} -E copy
             "${CMAKE_CURRENT_SOURCE_DIR}/Params.lua"
-            "${CMAKE_CURRENT_SOURCE_DIR}/maps/Raven_DM1_With_Doors.map"
-            "${CMAKE_CURRENT_SOURCE_DIR}/maps/Raven_DM1.map"
-            "${CMAKE_CURRENT_SOURCE_DIR}/maps/Raven_DM1_asTEST.map"
-            "${CMAKE_CURRENT_SOURCE_DIR}/maps/blank400x400.map"
-            "${CMAKE_CURRENT_SOURCE_DIR}/maps/clearDM1.map"
             "${COPY_DIR}"
+
     COMMAND ${CMAKE_COMMAND} -E echo "${TARGET} Build finished!"
 )
