@@ -363,6 +363,11 @@ void Raven_Map::UpdateTriggerSystem(std::list<Raven_Bot*>& bots)
 //-----------------------------------------------------------------------------
 Vector2D Raven_Map::GetRandomNodeLocation()const
 {
+  // CHAGNE: fix assert on RandInt when graph is empty
+  if (m_pNavGraph->NumActiveNodes() == 0)
+  {
+      return Vector2D(0, 0);
+  }
   NavGraph::ConstNodeIterator NodeItr(*m_pNavGraph);
   int RandIndex = RandInt(0, m_pNavGraph->NumActiveNodes()-1);
   const NavGraph::NodeType* pN = NodeItr.begin();

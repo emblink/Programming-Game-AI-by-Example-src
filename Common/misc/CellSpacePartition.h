@@ -103,10 +103,32 @@ public:
   inline void CalculateNeighbors(Vector2D TargetPos, double QueryRadius);
 
   //returns a reference to the entity at the front of the neighbor vector
-  inline entity& begin(){m_curNeighbor = m_Neighbors.begin(); return *m_curNeighbor;}
+  // CHAGNE: fix runtime error on empty m_Neighbors
+  inline entity begin()
+  {
+    m_curNeighbor = m_Neighbors.begin();
+
+    if (m_curNeighbor == m_Neighbors.end())
+    {
+        return nullptr;
+    }
+
+    return *m_curNeighbor;
+  }
 
   //this returns the next entity in the neighbor vector
-  inline entity& next(){++m_curNeighbor; return *m_curNeighbor;}
+  // CHAGNE: fix runtime error on empty m_Neighbors
+  inline entity next()
+  {
+      ++m_curNeighbor;
+
+      if (m_curNeighbor == m_Neighbors.end())
+      {
+          return nullptr;
+      }
+
+      return *m_curNeighbor;
+  }
 
   //returns true if the end of the vector is found (a zero value marks the end)
   inline bool   end(){return (m_curNeighbor == m_Neighbors.end()) || (*m_curNeighbor == 0);}   
@@ -199,7 +221,12 @@ void CellSpacePartition<entity>::CalculateNeighbors(Vector2D TargetPos,
   }//next cell
 
   //mark the end of the list with a zero.
-  *curNbor = 0;
+  // CHAGNE: fix runtime error on empty m_Neighbors
+  if (curNbor != m_Neighbors.end())
+  {
+      //mark the end of the list with a zero.
+      *curNbor = 0;
+  }
 }
 
 
