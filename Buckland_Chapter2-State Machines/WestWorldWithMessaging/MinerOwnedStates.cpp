@@ -230,6 +230,11 @@ void QuenchThirst::Enter(Miner* pMiner)
     pMiner->ChangeLocation(saloon);
 
     cout << "\n" << GetNameOfEntity(pMiner->ID()) << ": " << "Boy, ah sure is thusty! Walking to the saloon";
+    Dispatch->DispatchMessage(SEND_MSG_IMMEDIATELY,
+        pMiner->ID(),
+        ent_Bar_Fly,
+        Msg_MinerEntersSaloon,
+        NO_ADDITIONAL_INFO);
   }
 }
 
@@ -252,7 +257,23 @@ void QuenchThirst::Exit(Miner* pMiner)
 bool QuenchThirst::OnMessage(Miner* pMiner, const Telegram& msg)
 {
   //send msg to global message handler
-  return false;
+  auto res = false;
+  switch (msg.Msg)
+  {
+    case Msg_Insult:
+      cout << "\n" << GetNameOfEntity(pMiner->ID()) << ": " << "Of course, you will get a strongest one cowboy.";
+      Dispatch->DispatchMessage(SEND_MSG_IMMEDIATELY,
+          pMiner->ID(),
+          ent_Bar_Fly,
+          Msg_Punch,
+          NO_ADDITIONAL_INFO);
+      res = true;
+      break;
+
+    default:
+      break;
+  }
+  return res;
 }
 
 //------------------------------------------------------------------------EatStew

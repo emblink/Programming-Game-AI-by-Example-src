@@ -5,8 +5,11 @@
 
 enum message_type
 {
-  Msg_HiHoneyImHome,
+  Msg_HiHoneyImHome = 1,
   Msg_StewReady,
+  Msg_MinerEntersSaloon,
+  Msg_Insult,
+  Msg_Punch,
 };
 
 
@@ -21,6 +24,17 @@ inline std::string MsgToStr(int msg)
   case 2:
     
     return "StewReady";
+
+  case 3:
+      return "MinerEntersSaloon";
+
+  case 4:
+
+    return "Insult";
+
+  case 5:
+
+      return "Punch";
 
   default:
 

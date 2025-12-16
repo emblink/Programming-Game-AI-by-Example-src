@@ -8,6 +8,7 @@
 #include "MessageDispatcher.h"
 #include "misc/ConsoleUtils.h"
 #include "EntityNames.h"
+#include "BarFly.h"
 
 
 std::ofstream os;
@@ -28,15 +29,19 @@ int main()
   //create his wife
   MinersWife* Elsa = new MinersWife(ent_Elsa);
 
+  BarFly* Bully = new BarFly(ent_Bar_Fly);
+
   //register them with the entity manager
   EntityMgr->RegisterEntity(Bob);
   EntityMgr->RegisterEntity(Elsa);
+  EntityMgr->RegisterEntity(Bully);
 
   //run Bob and Elsa through a few Update calls
   for (int i=0; i<30; ++i)
   { 
     Bob->Update();
     Elsa->Update();
+    Bully->Update();
 
     //dispatch any delayed messages
     Dispatch->DispatchDelayedMessages();
@@ -47,6 +52,7 @@ int main()
   //tidy up
   delete Bob;
   delete Elsa;
+  delete Bully;
 
   //wait for a keypress before exiting
   PressAnyKeyToContinue();
